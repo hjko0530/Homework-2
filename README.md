@@ -1,6 +1,19 @@
-# 2024-Spring-HW2
+# Uniswap V2 Arbitrage
 
-Please complete the report problem below:
+Finds a profitable cycle of token swaps across ten liquidity pools, then runs it on Uniswap V2. Homework 2 for Introduction to FinTech, National Taiwan University, Spring 2024.
+
+**Result:** 5 tokenB grows to 20.69 tokenB in the Solidity test, against 20.77 predicted in Python.
+
+- [`Arbitrage.py`](Arbitrage.py) searches three- and four-swap cycles and works out the best trade size, including the 0.3% fee.
+- [`hw2/test/Arbitrage.t.sol`](hw2/test/Arbitrage.t.sol) runs the swaps on a fork of Ethereum mainnet.
+
+```bash
+python3 Arbitrage.py
+git submodule update --init --recursive
+cd hw2 && RPC_URL=<Ethereum RPC URL> forge test -vvv
+```
+
+# Written report
 
 ## Problem 1
 Provide your profitable path, the amountIn, amountOut value for each swap, and your final reward (your tokenB balance).
